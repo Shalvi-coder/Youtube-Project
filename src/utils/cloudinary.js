@@ -7,16 +7,17 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET
 });
 
-const uploadonCloudinary = async(filePath) => {
+const uploadonCloudinary = async(localfilePath) => {
     try{
-        if(!filePath) return null;
-        const result = await cloudinary.uploader
-        .upload(filePath, {resource_type: "auto"})
-        console.log("File uploaded to Cloudinary:", result.url);
-        return result;
+        if(!localfilePath) return null;
+        const response = await cloudinary.uploader
+        .upload(localfilePath, {resource_type: "auto"})
+        
+        console.log("File uploaded to Cloudinary:", response.url);
+        return response;
         
     } catch (error) {
-        fs.unlinkSync(filePath);
+        fs.unlinkSync(localfilePath); // remove the file from local storage if upload fails
         return null;
     }
 }
