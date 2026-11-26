@@ -34,8 +34,14 @@ const userRegister = asynchandler(async (req,res)=> {
     }
 
     const avatarPath = req.files?.avatar[0]?.path;
-    const coverImagePath = req.files?.coverImage[0]?.path;
-    console.log(req.files);
+    // const coverImagePath = req.files?.coverimage[0]?.path;
+    // console.log(req.files);
+
+    let coverImagePath;
+    if(req.files && Array.isArray(req.files.coverimage) && req.files.coverimage.length > 0){
+        coverImagePath = req.files.coverimage[0].path;
+    
+    }
 
     if(!avatarPath){
         throw new ApiError(400, "Avatar image is required");
@@ -54,7 +60,7 @@ const userRegister = asynchandler(async (req,res)=> {
         username: username.toLowerCase(),
         password,
         avatar: avatarUploadResponse.url,
-        coverpage: coverImageUploadResponse?.url || ""
+        coverimage: coverImageUploadResponse?.url || ""
     })
 
     const createdUser = await User.findById(user._id).select("-password -refreshtoken");
